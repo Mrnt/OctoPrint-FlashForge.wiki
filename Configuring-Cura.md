@@ -1,6 +1,6 @@
 After adding a printer to Cura (Settings > Printer > Add Printer...), you can configure custom G-code blocks to be added at the start and end of the print file sent to the printer. These blocks take care of preparing the printer for printing (by homing the x, y, z axes, etc) and at the end of the file ensure that the heaters are turned off. Each printer requires slightly different settings.
 
-Go to **Settings > Printer > Manage Printers...** then select your printer from the list and click **Machine Settings**. Select the Printer tab then copy the relevant g-code blocks for your printer to the **Start G-code** and **End G-code** sections at the bottom of the settings dialog.
+Go to **Settings > Printer > Manage Printers...** then select your printer from the list and click **Machine Settings**. Select the **Printer** tab then copy the relevant g-code blocks for your printer from the following section to the **Start G-code** and **End G-code** sections at the bottom of the settings dialog.
 
 ## FlashForge Finder/Dreamer
 
