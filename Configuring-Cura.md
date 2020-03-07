@@ -13,3 +13,32 @@
     G1 Z.20 F400   ;set z axis starting position
     ;end custom gcode initialization
 
+### End G-code
+    ;start custom gcode termination for FF Dreamer/Finder
+    M107           ;fan off
+    M104 S0 T0     ;turn heaters off
+    M104 S0 T1
+    M140 S0 T0
+    G162 Z         ;send z axis to max
+    G28 X Y        ;home x, y
+    M132 X Y Z A B ;recall offsets
+    G91            ;use relative positioning
+    M18            ;disable steppers
+    ;end custom gcode termination
+
+## PowerSpec Ultra 3D
+
+### End G-code
+    ;start custom gcode termination for PowerSpec Ultra 3D
+    M107           ;fan off
+    M104 S0 T0     ;turn heaters off
+    M104 S0 T1
+    M140 S0 T0
+    G91            ;use absolute positioning
+    G1 Z140 F3300  ;send z axis to max
+    G28 X0 Y0      ;home x, y
+    M132 X Y Z A B ;recall offsets
+    G91            ;use relative positioning
+    M18            ;disable steppers
+    M146 r0 g255 b0;set LEDs to green
+    ;end custom gcode termination
