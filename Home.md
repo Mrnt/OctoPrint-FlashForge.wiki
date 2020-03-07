@@ -1,1 +1,1 @@
-Welcome to the OctoPrint-FlashForge wiki!
+[Configuring Cura](//github.com/Mrnt/OctoPrint-FlashForge/wiki/Configuring-Cura)
