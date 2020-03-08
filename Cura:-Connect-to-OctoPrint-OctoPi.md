@@ -5,7 +5,7 @@ In Cura, go to Settings > Printer > Manage Printers...:
 * Click **Activate**
 * Click **Connect to OctoPrint**
 
-In the dialog that appears click Add to get a dialog where you can manually configure an OctoPrint connection:
+In the dialog that appears click **Add** to get another dialog where you can manually configure an OctoPrint connection:
 * Enter an **Instance Name** that describes the new connection
 * Enter a the OctoPrint/OctoPi hostname (eg octopi.local) or its IP address in the **IP Address or Hostname** field
 * Enter the **Port Number** (by default OctoPrint/OctoPi uses 80 but if you are running it on your desktop it may be using port 5000)
