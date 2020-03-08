@@ -1,5 +1,6 @@
 ## Follow these steps for adding support for a FlashForge/Dremel/PowerSpec printer to Cura:
-* In Cura, go to **Settings > Printer > Add Printer...** 
+In Cura:
+* Go to **Settings > Printer > Add Printer...** 
 * Expand the section **Add a non-networked printer**
 * Click the subsection **Custom** and select **Custom FFF printer**
 * In the text box at the bottom of the dialog enter a name for your new printer, eg FlashForge Finder
