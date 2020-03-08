@@ -9,6 +9,5 @@ A new dialog should appear allowing you to enter the printer configuration:
 * Enter the dimensions in mm for the X, Y and Z axes
 * Set **Build plate shape** to **rectangular**
 * Select **Origin at center**
-
-Enter the relevant G-code in the Start G-code and End G-code sections from [here](https://github.com/Mrnt/OctoPrint-FlashForge/wiki/Cura:-Setting-Custom-Start-and-End-Code).
+* Enter the relevant G-code in the Start G-code and End G-code sections from [here](https://github.com/Mrnt/OctoPrint-FlashForge/wiki/Cura:-Setting-Custom-Start-and-End-Code).
 
