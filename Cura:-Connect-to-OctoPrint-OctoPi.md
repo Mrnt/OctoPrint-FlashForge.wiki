@@ -1,6 +1,7 @@
 You can configure Cura to send your sliced print file directly to the printer but first you will need to configure a connection from the printer profile in Cura to the instance of OctoPrint/OctoPi that is controlling the printer.
 
 In Cura, go to Settings > Printer > Manage Printers...:
+![](/images/SelectPrinter.png)
 * Select your printer from the list
 * Click **Activate**
 * Click **Connect to OctoPrint**
