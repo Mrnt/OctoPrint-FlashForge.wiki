@@ -7,6 +7,7 @@ In Cura, go to Settings > Printer > Manage Printers...:
 ![](./images/SelectPrinter.png)
 
 A new dialog will appear listing the available OctoPrint instances:
+
 ![](./images/OctoPrintInstances.png)
 
 Click **Add** to get another dialog where you can manually configure an OctoPrint connection:
