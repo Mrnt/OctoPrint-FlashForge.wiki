@@ -15,7 +15,7 @@ A new dialog should appear allowing you to enter the printer configuration:
 * Select **Heated bed** if your printer has one (FF Dreamer, PowerSpec, Dremel)
 * Set **G-code flavor** to **Marlin**
 * Set **Number of Extruders** to the correct number for your printer
-* Enter the relevant G-code in the Start G-code and End G-code sections from [here](https://github.com/Mrnt/OctoPrint-FlashForge/wiki/Cura:-2)-Setting-Custom-Start-and-End-Code).
+* Enter the relevant G-code in the Start G-code and End G-code sections from [here](https://github.com/Mrnt/OctoPrint-FlashForge/wiki/Cura:-2-Setting-Custom-Start-and-End-Code).
 
 **For each Extruder tab**:
 * Set **Nozzle size** (typically 0.4mm)
