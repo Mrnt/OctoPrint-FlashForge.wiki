@@ -12,6 +12,7 @@ A new dialog should appear allowing you to enter the printer configuration:
 * Enter the dimensions in mm for the X, Y and Z axes
 * Set **Build plate shape** to **rectangular**
 * Select **Origin at center**
+* Select **Heated bed** if your printer has one (FF Dreamer, PowerSpec, Dremel)
 * Set **G-code flavor** to **Marlin**
 * Set **Number of Extruders** to the correct number for your printer
 * Enter the relevant G-code in the Start G-code and End G-code sections from [here](https://github.com/Mrnt/OctoPrint-FlashForge/wiki/Cura:-Setting-Custom-Start-and-End-Code).
