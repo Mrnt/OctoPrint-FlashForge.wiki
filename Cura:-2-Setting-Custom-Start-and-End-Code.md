@@ -44,5 +44,4 @@ In Cura, go to **Settings > Printer > Manage Printers...** then select your prin
     M132 X Y Z A B ;recall offsets
     G91            ;use relative positioning
     M18            ;disable steppers
-    M146 r0 g255 b0;set LEDs to green
     ;end custom gcode termination
