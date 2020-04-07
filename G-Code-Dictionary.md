@@ -1,9 +1,9 @@
 # List of Supported G-Codes
 The printers seem to support a subset of the Marlin firmware G-code command set. The following are the only commands that are known to be supported.
 
-## G1 - Move
+## G0 / G1 - Move
 ## Usage
-`G0 E<pos> F<rate> X<pos> Y<pos> Z<pos>`
+`G1 E<pos> F<rate> X<pos> Y<pos> Z<pos>`
 ## Parameters
 `E<pos>`		Optional. The length of filament to feed into the extruder between the start and end point.
 
