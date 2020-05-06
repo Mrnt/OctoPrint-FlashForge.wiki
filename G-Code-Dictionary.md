@@ -2,9 +2,11 @@
 The printers seem to support a subset of the Marlin firmware G-code command set. The following are the only commands that are known to be supported.
 
 ## G0 / G1 - Move
-## Usage
+
+### Usage
 `G1 E<pos> F<rate> X<pos> Y<pos> Z<pos>`
-## Parameters
+
+### Parameters
 `E<pos>`		Optional. The length of filament to feed into the extruder between the start and end point.
 
 `F<rate>`		Optional. The maximum movement rate of the move between the start and end point. The feedrate set here applies to subsequent moves that omit this parameter.
@@ -16,9 +18,20 @@ The printers seem to support a subset of the Marlin firmware G-code command set.
 `Z<pos>`		Optional. A coordinate on the Z axis.
 
 
+## G4 - Dwell
+Tells the machine to pause for a certain amount of time.
+
+### Usage
+`G4 P<ms>`		Dwell time in ms
+
+`G4 S<s>`		Dwell time in s
+
+
 ## G28 - Auto Home
+
 ### Usage
 `G28 X Y Z`
+
 ### Parameters
 
 `X`	Optional. Flag to go back to the X axis origin
@@ -29,7 +42,7 @@ The printers seem to support a subset of the Marlin firmware G-code command set.
 
 
 ## G90 - Absolute Positioning
-Set absolute position mode. All coordinates given in G-code are interpreted as positions in the logical coordinate space.
+Set absolute position mode. All coordinates from now on are absolute relative to the origin of the machine.
 
 
 ## G91 - Relative Positioning
@@ -37,20 +50,44 @@ Set relative position mode. In this mode all coordinates are interpreted as rela
 
 
 ## G92 - Set Position
-Set the current position to the values specified.
+Set the current position to the values specified. Does not move the printer but allows the effective coordinates of the printer position to be changed.
 
 ### Usage
 `G92 E<pos> X<pos> Y<pos> Z<pos>`
 
 ### Parameters
 
-`E<pos>`	Optional. New extruder position
+`E<pos>`	Optional. New extruder position in mm. For dual extruders the active extruder will be affected.
 
 `X<pos>`	Optional. New X axis position
 
 `Y<pos>`	Optional. New Y axis position
 
 `Z<pos>`	Optional. New Z axis position
+
+### Example
+`G92 X15`	Will make the X coordinate for the current printer position be 15, but leave all the other axes unchanged.
+
+
+## M6 - Wait for Extruder
+Tells printer to wait for the indicated extruder to reach its target temperature. See `M104` for setting extruder temperature. **Printer will not return `OK` or process any other commands until target temperature reached or the wait time is reached.**
+
+### Usage
+`M6 T<extruder> S<time>`
+
+### Parameters
+`T<extruder>`		Extruder number `T0` for right extruder, `T1` for left extruder.
+`S<time>`		Optional. Max time in seconds to wait for target temperature to be reached. Default is 600s.
+
+
+## M7 - Wait for Platform/Heated Bed
+Tells printer to wait for the heated bed to reach its target temperature. See `M140` for setting bed temperature. **Printer will not return `OK` or process any other commands until target temperature reached or the wait time is reached.**
+
+### Usage
+`M7 S<time>`
+
+### Parameters
+`S<time>`		Optional. Max time in seconds to wait for target temperature to be reached. Default is 600s.
 
 
 ## M20 - List Files on SD Card
@@ -81,11 +118,39 @@ Tells printer to start writing a file to its SD card. After this command is issu
 
 
 ## M29 - Stop File Write to SD Card
-Tells printer to start writing a file to its SD card. See `M28`
+Tells printer to stop writing a file to its SD card. See `M28`
+
+
+## M104 - Set Extruder Temperature
+Set extruder temperature. Returns immediately - ie does not block further commands while waiting for the extruder to reach temperature.
+
+### Usage
+`M104 S<temp> T<extruder>`
+
+### Parameters
+`S<temp>`	Temperature in degrees Celsius to set the extruder to. 
+`T<extruder>`	Extruder number `T0` for right extruder, `T1` for left extruder.
+
+### Example
+`M104 S220 T0`
 
 
 ## M105 - Get Extruder, Bed Temperatures
+**Unbuffered, synchronous command**
+
 Returns list of actual and target temperatures for extruder(s) and bed (if heater installed).
+
+### Returns
+For a single extruder model:
+```
+T0:25 /220 B:0 /0
+ok
+```
+For a dual extruder model with heated bed:
+```
+T0:25 /220 T1:25 /220 B:25 /100
+ok
+```
 
 
 ## M106 - Turn On Cooling Fan
@@ -102,8 +167,66 @@ Returns list of actual and target temperatures for extruder(s) and bed (if heate
 Turns cooling fan off.
 
 
+## M112 - Emergency Stop
+**Unbuffered, synchronous command**
+
+Stop printer and empty buffer. **SEEMS TO CAUSE BAD THINGS TO HAPPEN ON THE FINDER**
+
+
+## M114 - Get Current Position
+**Unbuffered, synchronous command**
+
+Gets current position of the print head
+
+### Returns
+```
+X:10 Y:10 Z:10 A:5 B:0
+ok
+```
+Where A is the left extruder and B is the right extruder
+
+
 ## M115 - Get Printer Information
+**Unbuffered, synchronous command**
+
 Gets name of printer, firmware version, etc
 
-
+### Returns
+Example:
+```
+Machine Type: Flashforge Dreamer
+Machine Name: My Dreamer Firmware: V1.40 20140520 SN: 2324-0000-0000
+X: 230 Y: 150 Z: 140 Tool Count: 2
+ok
+```
+Where the X, Y, Z values indicate the maximum values for the respective axes.
  
+
+## M119 - Get Machine Status
+**Unbuffered, synchronous command**
+
+Query the current status of the machine, including endstops and move mode.
+
+### Returns
+Example:
+```
+Endstop: 
+X-max: 0 Y-max: 0 Z-min: 1
+MachineStatus: READY
+MoveMode: READY
+ok
+```
+
+
+## M140 - Set Hotbed Temperature
+Set hotbed temperature. Returns immediately - ie does not block further commands while waiting for the hotbed to reach temperature.
+
+### Usage
+`M140 S<temp>`
+
+### Parameters
+`S<temp>`	Temperature in degrees Celsius to set the extruder to. 
+
+### Example
+`M140 S70`
+
