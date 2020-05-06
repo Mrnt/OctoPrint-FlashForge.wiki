@@ -230,3 +230,9 @@ Set hotbed temperature. Returns immediately - ie does not block further commands
 ### Example
 `M140 S70`
 
+
+## M601 - Hello Coomand
+Initiate conversation with printer.
+
+
+
