@@ -99,7 +99,9 @@ Does not appear to be implemented, just returns `OK`.
 
 
 ## M23 - Print File Stored on SD Card
-Print the named file which must already be on the printer's SD card.
+Select and print the named file which must already be on the printer's SD card. 
+
+**Note this is different behavior from standard Marlin firmware which uses M23 to select the file on the SD card and must be followed by an M24 command to start the print.**
 
 ### Usage
 `M23 0:/user/<filename>`
