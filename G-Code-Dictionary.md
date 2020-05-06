@@ -1,5 +1,5 @@
 # List of Supported G-Codes
-The printers seem to support a subset of the Marlin firmware G-code command set. The following are the only commands that are known to be supported.
+The FlashForge Finder, Dreamer, etc and similar printers by Dremel seem to support a subset of the Marlin firmware G-code command set. The following are the only commands that are known to be supported.
 
 ## G0 / G1 - Move
 
