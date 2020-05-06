@@ -98,6 +98,19 @@ Does not appear to be implemented, just returns `OK`.
 Does not appear to be implemented, just returns `OK`.
 
 
+## M23 - Print File Stored on SD Card
+Print the named file which must already be on the printer's SD card.
+
+### Usage
+`M23 0:/user/<filename>`
+
+### Parameters
+File path always starts `0:/` to indicate the printer's SD card. `user` is the default directory where used by FlashPrint when uploading files. Directory must already exist on the card.
+
+### Example
+`M23 0:/user/my_widget.gx`
+
+
 ## M25 - Pause Printing From SD Card
 Pauses printing when printing a file from the printer's SD card. Seems to sometimes cause a problem if issued with `M26`?
 
