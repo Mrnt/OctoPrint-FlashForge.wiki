@@ -90,6 +90,10 @@ Tells printer to wait for the heated bed to reach its target temperature. See `M
 `S<time>`		Optional. Max time in seconds to wait for target temperature to be reached. Default is 600s.
 
 
+## M18 - Disable Steppers
+Typically used at the end of a print to turn off power to the stepper motors, allowing the print head to be moved manually.
+
+
 ## M20 - List Files on SD Card
 Does not appear to be implemented, just returns `OK`.
 
@@ -182,6 +186,19 @@ ok
 Turns cooling fan off.
 
 
+## M108 - Cancel Heating?
+Possibly: Break out of wait for extruder to reach set point thereby allowing the printer to continue processing build (buffered) commands.
+
+### Usage
+`M108 T<extruder>`
+
+### Parameters
+`T<extruder>`	Extruder number 0 or 1.
+
+### Example
+`M108 T0`
+
+
 ## M112 - Emergency Stop
 **Unbuffered, synchronous command**
 
@@ -233,6 +250,16 @@ ok
 ```
 
 
+## M132 - Load Offsets From EEPROM?
+Loads the offset of the current home position from the EEPROM and waits for the buffer to empty.
+
+### Usage
+`M132 X Y Z A B`	Where one or more parameter is supplied and represent the value to load - `X`, `Y`, `Z` for the respective axes, `A`, `B` for extruder 0 and 1.
+
+### Example
+`M132 X Y Z A`
+
+
 ## M140 - Set Hotbed Temperature
 Set hotbed temperature. Returns immediately - ie does not block further commands while waiting for the hotbed to reach temperature.
 
@@ -246,8 +273,32 @@ Set hotbed temperature. Returns immediately - ie does not block further commands
 `M140 S70`
 
 
-## M601 - Hello Coomand
+## M601 - Hello Command
 Initiate conversation with printer.
+
+
+## M907 - Set Motor Current
+Current to use for each stepper motor.
+
+### Usage
+`M907 X<xcurr> Y<ycurr> Z<zcurr> A<acurr> B<bcurr>`
+
+### Parameters
+One or more of the parameters should be present:
+
+`X<xcurr>`	Current for X axis motor.
+
+`Y<ycurr>`	Current for Y axis motor.
+
+`Z<zcurr>`	Current for Z axis motor.
+
+`A<acurr>`	Current for extruder 0.
+
+`B<bcurr>`	Current for extruder 1. 
+
+### Example
+`M907 X100 Y100 Z60 A100`
+
 
 
 
