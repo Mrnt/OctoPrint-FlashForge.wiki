@@ -1,3 +1,7 @@
+# G-Code Commands
+There is an evolving list of commands that seem to be supported by the FlashForge, Dremel and PowerSpec printers here: [FlashForge G Code Commands](https://github.com/Mrnt/OctoPrint-FlashForge/wiki/G-Code-Dictionary)
+
+
 # Configuring Cura
 Cura does not have built in support for FlashForge, Dremel and PowerSpec printers so follow these [steps](//github.com/Mrnt/OctoPrint-FlashForge/wiki/Cura:-1-Adding-A-Printer) to add your printer.
 
