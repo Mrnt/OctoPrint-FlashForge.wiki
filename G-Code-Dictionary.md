@@ -113,8 +113,8 @@ File path always starts `0:/` to indicate the printer's SD card. `user` is the d
 `M23 0:/user/my_widget.gx`
 
 
-## M25 - Pause Printing From SD Card
-Pauses printing when printing a file from the printer's SD card. Seems to sometimes cause a problem if issued with `M26`?
+## M25 - Pause/Unpause Printing From SD Card
+Pauses printing when printing a file from the printer's SD card. Issuing another `M25` (should) continue printing. Seems to sometimes cause a problem if issued with `M26` - if print is paused, may have to unpause by issuing another `M25` before issuing the `M26` cancel.
 
 
 ## M26 - Cancel Printing From SD Card
