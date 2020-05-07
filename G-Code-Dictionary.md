@@ -69,6 +69,46 @@ Set the current position to the values specified. Does not move the printer but 
 `G92 X15`	Will make the X coordinate for the current printer position be 15, but leave all the other axes unchanged.
 
 
+## G161 - Move Axes to Minimum
+Instruct the machine to home the specified axes to their minimum position. **Does not appear to be implemented on on all firmware.**
+
+### Usage
+`G161 X Y Z F<speed>`
+
+### Parameters
+
+`X`		Optional. Flag to go X axis minimum
+
+`Y`		Optional. Flag to go Y axis minimum
+
+`Z`		Optional. Flag to go Z axis minimum
+
+`F<speed>`	Speed to move at in mm per minute
+
+### Example
+`G161 X Y F3300`
+
+
+## G162 - Move Axes to Maximum
+Instruct the machine to home the specified axes to their maximum position. **Does not appear to be implemented on on all firmware.**
+
+### Usage
+`G162 X Y Z F<speed>`
+
+### Parameters
+
+`X`		Optional. Flag to go X axis maximum
+
+`Y`		Optional. Flag to go Y axis maximum
+
+`Z`		Optional. Flag to go Z axis maximum
+
+`F<speed>`	Speed to move at in mm per minute
+
+### Example
+`G162 X Y F3300`
+
+
 ## M6 - Wait for Extruder
 Tells printer to wait for the indicated extruder to reach its target temperature. See `M104` for setting extruder temperature. **Printer will not return `OK` or process any other commands until target temperature reached or the wait time is reached.**
 
