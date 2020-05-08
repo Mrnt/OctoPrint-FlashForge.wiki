@@ -313,6 +313,26 @@ Set hotbed temperature. Returns immediately - ie does not block further commands
 `M140 S70`
 
 
+## M146 - Control Enclosure Lights
+Control the color and brightness of the enclosure lights using RGB values.
+
+
+### Usage
+`M146 r<red> g<green> b<blue>`
+
+### Parameters
+`r<red>`      Where red is a value between 0 (no red) and 255 (full red)
+
+`g<green>`    Where green is a value between 0 (no green) and 255 (full green)
+
+`b<blue>`     Where blue is a value between 0 (no blue) and 255 (full blue)
+
+### Example
+`M146 r0 g0 b0`.  ; Turn lights off
+
+`M146 r0 g0 b255` ; Turn lights blue
+
+
 ## M601 - Hello Command
 Initiate conversation with printer.
 
