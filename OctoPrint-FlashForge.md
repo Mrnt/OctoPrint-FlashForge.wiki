@@ -1,3 +1,5 @@
+An OctoPrint plugin to allow communication with some FlashForge, Dremel and PowerSpec 3D printers.
+
 # G-Code Commands
 There is an evolving list of commands that seem to be supported by the FlashForge, Dremel and PowerSpec printers here: [FlashForge G Code Commands](https://github.com/Mrnt/OctoPrint-FlashForge/wiki/G-Code-Dictionary)
 
