@@ -1,5 +1,11 @@
 An OctoPrint plugin to allow communication with some FlashForge, Dremel and PowerSpec 3D printers.
 
+# General Observations
+* For the Finder v1, PowerSpec Ultra (and probably the other printers), connections via USB seem to require the host to send a command no less frequently than every 4 seconds or the printer appears to drop the connection.
+* Print files for the Adventurer, Adventurer lite, Creator 3, Dreamer, Dreamer NX, Finder, Guider, Inventor II do not have line numbers ie they have `<some command here>\n<some command here>\n...` instead of `N1 <some command here>\nN2 <some command here>\n...`
+* Print files for the Creator Max, Guider II, Guider IIs, Inventor **do** have line numbers `N1 <some command here>\nN2 <some command here>\n...`
+
+
 # G-Code Commands
 There is an evolving list of commands that seem to be supported by the FlashForge, Dremel and PowerSpec printers here: [FlashForge G Code Commands](https://github.com/Mrnt/OctoPrint-FlashForge/wiki/G-Code-Dictionary)
 
