@@ -280,6 +280,11 @@ ok
 Where the X, Y, Z values indicate the maximum values for the respective axes.
  
 
+## M118 - ? (used at print start)
+### Example
+`M118 X15.00 Y15.00 Z0.30 T0`
+
+
 ## M119 - Get Machine Status
 **Unbuffered, synchronous command**
 
@@ -339,11 +344,11 @@ Control the color and brightness of the enclosure lights using RGB values.
 `M146 r0 g0 b255` ; Turn lights blue
 
 
-## M650 - ? 
-
 ## M651 - ? (used by Finder, Dreamer, Dreamer nx, Inventor, Inventor II, Guider, Guider II, Creator Max at print start)
 
+
 ## M652 - ? (used by Creator 3, Guider IIs, Adventurer 3, Adventurer Lite at print start)
+
 
 ## M601 - Hello Command
 Initiate conversation with printer.
