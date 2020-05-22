@@ -339,6 +339,12 @@ Control the color and brightness of the enclosure lights using RGB values.
 `M146 r0 g0 b255` ; Turn lights blue
 
 
+## M650 - ? 
+
+## M651 - ? (used by Finder, Dreamer, Dreamer nx, Inventor, Inventor II, Guider, Guider II, Creator Max at print start)
+
+## M652 - ? (used by Creator 3, Guider IIs, Adventurer 3, Adventurer Lite at print start)
+
 ## M601 - Hello Command
 Initiate conversation with printer.
 
