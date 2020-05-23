@@ -339,9 +339,9 @@ Control the color and brightness of the enclosure lights using RGB values.
 `b<blue>`     Where blue is a value between 0 (no blue) and 255 (full blue)
 
 ### Example
-`M146 r0 g0 b0`.  ; Turn lights off
+`M146 r0 g0 b0`   &emsp;Turn lights off
 
-`M146 r0 g0 b255` ; Turn lights blue
+`M146 r0 g0 b255` &emsp;Turn lights blue
 
 
 ## M651 - ? (used by Finder, Dreamer, Dreamer nx, Inventor, Inventor II, Guider, Guider II, Creator Max at print start)
@@ -352,6 +352,15 @@ Control the color and brightness of the enclosure lights using RGB values.
 
 ## M601 - Hello Command
 Initiate conversation with printer.
+
+### Usage
+`M601 S<interface>`
+
+### Parameters
+`S<interface>` Where interface is 0 for USB, 1 for ethernet
+
+### Example
+`M601 S0` Connect and use USB
 
 
 ## M907 - Set Motor Current
