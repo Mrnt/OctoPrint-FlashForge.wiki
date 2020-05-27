@@ -232,8 +232,8 @@ ok
 Turns cooling fan off.
 
 
-## M108 - Cancel Heating?
-Possibly: Break out of wait for extruder to reach set point thereby allowing the printer to continue processing build (buffered) commands.
+## M108 - Select Active Extruder
+Set which extruder responds to subsequent G1 commands.
 
 ### Usage
 `M108 T<extruder>`
