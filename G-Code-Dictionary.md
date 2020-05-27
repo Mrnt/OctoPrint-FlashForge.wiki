@@ -54,6 +54,11 @@ Set absolute position mode. All coordinates from now on are absolute relative to
 ## G91 - Relative Positioning
 Set relative position mode. In this mode all coordinates are interpreted as relative to the last position.
 
+**IMPORTANT: FlashForge Finder 2, Guider II, Guider IIs do not appear to support this command or relative positioning.**
+
+### Usage
+`G91`
+
 
 ## G92 - Set Position
 Set the current position to the values specified. Does not move the printer but allows the effective coordinates of the printer position to be changed.
