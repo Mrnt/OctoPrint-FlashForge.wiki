@@ -235,6 +235,8 @@ Turns cooling fan off.
 ## M108 - Select Active Extruder
 Set which extruder responds to subsequent G1 commands.
 
+**IMPORTANT: Slicers such as Cura use `T0`, `T1` to select the active extruder. FlashForge printers do not appear to recognize the `Tx` command, so this command should be used in its place.**
+
 ### Usage
 `M108 T<extruder>`
 
