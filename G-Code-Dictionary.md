@@ -334,7 +334,6 @@ Set hotbed temperature. Returns immediately - ie does not block further commands
 ## M146 - Control Enclosure Lights
 Control the color and brightness of the enclosure lights using RGB values.
 
-
 ### Usage
 `M146 r<red> g<green> b<blue>`
 
@@ -349,6 +348,13 @@ Control the color and brightness of the enclosure lights using RGB values.
 `M146 r0 g0 b0`   &emsp;Turn lights off
 
 `M146 r0 g0 b255` &emsp;Turn lights blue
+
+
+## M400 - Wait for Movement to Finish
+The printer will block (ie not reply to this command) until any current movement has completed.
+
+### Usage
+`M400`
 
 
 ## M651 - ? (used by Finder, Dreamer, Dreamer nx, Inventor, Inventor II, Guider, Guider II, Creator Max at print start)
