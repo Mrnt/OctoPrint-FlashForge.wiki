@@ -351,7 +351,9 @@ Control the color and brightness of the enclosure lights using RGB values.
 
 
 ## M400 - Wait for Movement to Finish
-The printer will block (ie not reply to this command) until any current movement has completed.
+The printer will block (ie not reply to this command) until any current movement has completed, this will cause OctoPrint to stop sending commands until the printer responds. 
+
+**NOTE:** Certain printers will drop the connection if a command is not received after about 4s, so this command can cause connections to fail under some circumstances (eg homing) with some printers.
 
 ### Usage
 `M400`
