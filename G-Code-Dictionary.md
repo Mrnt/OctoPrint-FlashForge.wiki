@@ -23,6 +23,25 @@ The FlashForge Finder, Dreamer, etc and similar printers by Dremel seem to suppo
 
 `Z<pos>`		Optional. A coordinate on the Z axis.
 
+### Compatibility
+Which printers support this command and whether it is only supported in a file uploaded to SD card or whether it is supported when sent direct from OctoPrint via the Terminal or when printing a file:
+|Printer		|Upload File to SD Card |Control/Print Directly From OctoPrint	|
+|---			|---			|---					|
+|Creator Max		|Yes			|?					|
+|Dreamer		|Yes			|?					|
+|Dreamer NX		|Yes			|?					|
+|Finder v1		|Yes			|Yes					|
+|Finder v2		|Yes			|Yes					|
+|Explorer		|Yes			|?					|
+|Guider			|Yes			|?					|
+|Guider II		|Yes			|?					|
+|Guider II S		|Yes			|?					|
+|Inventor		|Yes			|?					|
+|Inventor II		|Yes			|?					|
+|Dremel 3D20		|Yes			|?					|
+|Dremel 3D40		|Yes			|?					|
+|Dremel 3D45		|Yes			|?					|
+|PowerSpec Ultra 3d	|Yes			|Yes					|
 
 ## G4 - Dwell
 Tells the machine to pause for a certain amount of time.
@@ -361,6 +380,26 @@ The printer will block (ie not reply to this command) until any current movement
 
 ### Usage
 `M400`
+
+### Compatibility
+Which printers support this command and whether it is only supported in a file uploaded to SD card or whether it is supported when sent direct from OctoPrint via the Terminal or when printing a file:
+|Printer		|Upload File to SD Card |Control/Print Directly From OctoPrint	|
+|---			|---			|---					|
+|Creator Max		|Yes			|?					|
+|Dreamer		|Yes			|?					|
+|Dreamer NX		|Yes			|?					|
+|Finder v1		|Yes			|Yes					|
+|Finder v2		|?			|No - (printer does not reply)		|
+|Explorer		|Yes			|?					|
+|Guider			|Yes			|?					|
+|Guider II		|Yes			|?					|
+|Guider II S		|Yes			|?					|
+|Inventor		|Yes			|?					|
+|Inventor II		|Yes			|?					|
+|Dremel 3D20		|Yes			|?					|
+|Dremel 3D40		|Yes			|?					|
+|Dremel 3D45		|Yes			|?					|
+|PowerSpec Ultra 3d	|Yes			|Yes					|
 
 
 ## M651 - ? (used by Finder, Dreamer, Dreamer nx, Inventor, Inventor II, Guider, Guider II, Creator Max at print start)
