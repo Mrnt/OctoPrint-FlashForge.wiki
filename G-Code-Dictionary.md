@@ -351,6 +351,26 @@ MoveMode: READY
 ok
 ```
 
+### Compatibility
+Which printers support this command and whether it is only supported when printing a file uploaded to SD card or whether it is supported when controlling/printing directly from OctoPrint:
+|Printer		|When Printing From SD Card	|When Controlling/Printing Directly From OctoPrint|
+|---			|---				|---					|
+|Creator Max		|Yes				|?					|
+|Dreamer		|Yes				|?					|
+|Dreamer NX		|Yes				|?					|
+|Finder v1		|Yes				|Yes					|
+|Finder v2		|Yes				|Yes - but may always return MoveMode: READY|
+|Explorer		|Yes				|?					|
+|Guider			|Yes				|?					|
+|Guider II		|Yes				|Yes - but may always return MoveMode: READY|
+|Guider II S		|Yes				|Yes - but may always return MoveMode: READY|
+|Inventor		|Yes				|?					|
+|Inventor II		|Yes				|?					|
+|Dremel 3D20		|Yes				|?					|
+|Dremel 3D40		|Yes				|?					|
+|Dremel 3D45		|Yes				|?					|
+|PowerSpec Ultra 3d	|Yes				|Yes					|
+
 
 ## M132 - Load Offsets From EEPROM?
 Loads the offset of the current home position from the EEPROM and waits for the buffer to empty.
