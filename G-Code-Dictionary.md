@@ -223,6 +223,26 @@ Cancels printing a file from the printer's SD card.
 ## M27 - Get SD Card Print Progress
 Gets progress of printing a file from the printer's SD card file in the form of `bytes processed/total bytes in file`.
 
+### Compatibility
+Which printers support this command:
+|Printer		|When printer is idle				|When printing from SD	|
+|---			|---						|---			|
+|Creator Max		|?						|?			|
+|Dreamer		|?						|?			|
+|Dreamer NX		|?						|?			|
+|Finder v1		|Yes						|Yes			|
+|Finder v2		|Yes						|Yes			|
+|Explorer		|?						|?			|
+|Guider			|?						|?			|
+|Guider II		|?						|?			|
+|Guider II S		|?						|?			|
+|Inventor		|?						|?			|
+|Inventor II		|?						|?			|
+|Dremel 3D20		|No - Takes a very long time to respond	incorrectly|?			|
+|Dremel 3D40		|?						|?			|
+|Dremel 3D45		|?						|?			|
+|PowerSpec Ultra 3d	|?						|?			|
+
 
 ## M28 - Start Upload File to SD Card
 Tells printer to start writing a file to its SD card. After this command is issued any data sent to the printer will be saved in the file until the `M29` Stop File Write command is sent to the printer.
