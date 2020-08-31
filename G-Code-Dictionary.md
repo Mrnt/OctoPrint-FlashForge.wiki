@@ -82,21 +82,21 @@ Set relative position mode. In this mode all coordinates are interpreted as rela
 Which printers support this command and whether it is only supported in a file uploaded to SD card or whether it is supported when sent direct from OctoPrint via the Terminal or when printing a file:
 |Printer		|Upload File to SD Card |Control/Print Directly From OctoPrint	|
 |---			|---			|---					|
-|Creator Max		|Yes			|?					|
-|Dreamer		|Yes			|?					|
-|Dreamer NX		|Yes			|?					|
-|Finder v1		|Yes			|Yes					|
-|Finder v2		|Yes			|No - does not support relative positioning|
-|Explorer		|Yes			|?					|
-|Guider			|Yes			|?					|
-|Guider II		|Yes			|No - does not support relative positioning|
-|Guider II S		|Yes			|No - does not support relative positioning|
-|Inventor		|Yes			|?					|
-|Inventor II		|Yes			|?					|
-|Dremel 3D20		|Yes			|?					|
-|Dremel 3D40		|Yes			|?					|
-|Dremel 3D45		|Yes			|?					|
-|PowerSpec Ultra 3d	|Yes			|Yes					|
+|Creator Max		|?			|?					|
+|Dreamer		|?			|?					|
+|Dreamer NX		|?			|?					|
+|Finder v1		|?			|Yes					|
+|Finder v2		|?			|No - does not support relative positioning|
+|Explorer		|?			|?					|
+|Guider			|?			|?					|
+|Guider II		|?			|No - does not support relative positioning|
+|Guider II S		|?			|No - does not support relative positioning|
+|Inventor		|?			|?					|
+|Inventor II		|?			|?					|
+|Dremel 3D20		|?			|?					|
+|Dremel 3D40		|?			|?					|
+|Dremel 3D45		|?			|?					|
+|PowerSpec Ultra 3d	|?			|Yes					|
 
 
 
