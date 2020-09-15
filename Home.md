@@ -14,7 +14,7 @@ RepRap (includes descriptions for other firmware) - [https://reprap.org/wiki/G-c
 
 Marlin - [https://marlinfw.org/meta/gcode/](https://marlinfw.org/meta/gcode/)
 
-Incomplete Makerbot - [http://makerbot.wikidot.com/gcode](http://makerbot.wikidot.com/gcode)
+Incomplete Makerbot - [http://makerbot.wikidot.com/gcode](http://makerbot.wikidot.com/gcode) and [http://replicat.org/mcodes](http://replicat.org/mcodes)
 
 
 # Configuring Cura
