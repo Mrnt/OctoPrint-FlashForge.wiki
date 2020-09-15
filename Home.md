@@ -6,8 +6,15 @@ An OctoPrint plugin to allow communication with some FlashForge, Dremel and Powe
 * Print files for the Creator Max, Guider II, Guider IIs, Inventor **do** have line numbers `N1 <some command here>\nN2 <some command here>\n...`
 
 
-# G-Code Commands
+# G-Code Command Reference
 There is an evolving list of commands that seem to be supported by the FlashForge, Dremel and PowerSpec printers here: [FlashForge G Code Commands](https://github.com/Mrnt/OctoPrint-FlashForge/wiki/G-Code-Dictionary)
+
+## Other G-Code Command Reference Sources (not FlashForge specific - for reference only)
+RepRap (includes descriptions for other firmware) - [https://reprap.org/wiki/G-code](https://reprap.org/wiki/G-code)
+
+Marlin - [https://marlinfw.org/meta/gcode/](https://marlinfw.org/meta/gcode/)
+
+Incomplete Makerbot - [http://makerbot.wikidot.com/gcode](http://makerbot.wikidot.com/gcode)
 
 
 # Configuring Cura
