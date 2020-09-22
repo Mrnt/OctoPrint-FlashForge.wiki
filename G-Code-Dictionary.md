@@ -1,6 +1,8 @@
 # List of Supported G-Codes
 The FlashForge Finder, Dreamer, etc and similar printers by Dremel seem to support a subset of the Marlin firmware G-code command set. The following are the only commands that are known to be supported.
 
+Commands sent to the printer are preceded with a "~" and terminated with a carriage return and line feed character, ie "\r\n"
+
 **NOTE:** Some commands are marked as "unbuffered" - the printer will respond to these commands immediately and **they are the only commands that can be sent to the printer while it is printing**. Other commands are buffered which means the printer will respond to them later after processing commands in it's current command queue. This will cause communication with OctoPrint to hang. Unbuffered commands are typically commands that fetch the status of the printer (temperature, position, print progress).
 
  
