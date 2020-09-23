@@ -1,7 +1,22 @@
 # List of Supported G-Codes
 The FlashForge Finder, Dreamer, etc and similar printers by Dremel seem to support a subset of the Marlin firmware G-code command set. The following are the only commands that are known to be supported.
 
-Commands sent to the printer are preceded with a "~" and terminated with a carriage return and line feed character, ie "\r\n"
+Commands are sent to the printer as ASCII strings and are preceded with a "`~`" and terminated with a carriage return and line feed character, ie "`\r\n`".
+The printer should respond with two or more lines of text, the first line being "`CMD XXX Received.\r\n`", followed by lines containing any data and lastly a line containing "`ok\r\n`".
+
+**For example:**
+
+Computer to printer
+```
+~M105\r\n
+```
+
+Printer to computer
+```
+CMD M105 Received.\r\n
+T0:24 /0 B:0 /0\r\n
+ok\r\n
+```
 
 **NOTE:** Some commands are marked as "unbuffered" - the printer will respond to these commands immediately and **they are the only commands that can be sent to the printer while it is printing**. Other commands are buffered which means the printer will respond to them later after processing commands in it's current command queue. This will cause communication with OctoPrint to hang. Unbuffered commands are typically commands that fetch the status of the printer (temperature, position, print progress).
 
@@ -15,15 +30,18 @@ Commands sent to the printer are preceded with a "~" and terminated with a carri
 `G1 E<pos> F<rate> X<pos> Y<pos> Z<pos>`
 
 ### Parameters
-`E<pos>`		Optional. The length of filament to feed into the extruder between the start and end point.
+`E<pos>`		Optional. The length of filament to feed into the extruder between the start and end point. Units: mm
 
-`F<rate>`		Optional. The maximum movement rate of the move between the start and end point. The feedrate set here applies to subsequent moves that omit this parameter.
+`F<rate>`		Optional. The maximum rate of the move between the start and end point. The speed set here applies to subsequent moves that omit this parameter.
 
-`X<pos>`		Optional. A coordinate on the X axis.
+`X<pos>`		Optional. A coordinate on the X axis. Units: mm
 
-`Y<pos>`		Optional. A coordinate on the Y axis.
+`Y<pos>`		Optional. A coordinate on the Y axis. Units: mm
 
-`Z<pos>`		Optional. A coordinate on the Z axis.
+`Z<pos>`		Optional. A coordinate on the Z axis. Units: mm
+
+### Example
+`G1 X10 Y20 Z30 E1.0 F3000`
 
 ### Compatibility
 Which printers support this command and whether it is only supported in a file uploaded to SD card or whether it is supported when sent direct from OctoPrint via the Terminal or when printing a file:
@@ -45,13 +63,17 @@ Which printers support this command and whether it is only supported in a file u
 |Dremel 3D45		|Yes			|?					|
 |PowerSpec Ultra 3d	|Yes			|Yes					|
 
-## G4 - Dwell
+
+## G4 - Pause/Dwell
 Tells the machine to pause for a certain amount of time.
 
 ### Usage
 `G4 P<ms>`		Dwell time in ms
 
 `G4 S<s>`		Dwell time in s
+
+### Example
+`G4 S10`		Pause for 10 seconds
 
 
 ## G28 - Auto Home
@@ -136,7 +158,7 @@ Instruct the machine to home the specified axes to their minimum position. **Doe
 
 `Z`		Optional. Flag to go Z axis minimum
 
-`F<speed>`	Speed to move at in mm per minute
+`F<speed>`	Optional. Speed to move at in mm per minute
 
 ### Example
 `G161 X Y F3300`
@@ -156,7 +178,7 @@ Instruct the machine to home the specified axes to their maximum position. **Doe
 
 `Z`		Optional. Flag to go Z axis maximum
 
-`F<speed>`	Speed to move at in mm per minute
+`F<speed>`	Optional. Speed to move at in mm per minute
 
 ### Example
 `G162 X Y F3300`
@@ -183,8 +205,46 @@ Tells printer to wait for the heated bed to reach its target temperature. See `M
 `S<time>`		Optional. Max time in seconds to wait for target temperature to be reached. Default is 600s.
 
 
+## M17 - Enable Steppers
+Used to re-enable power to the stepper motors after a `M18` has been issued.
+
+### Usage
+`M17 X Y Z A B E`
+
+### Parameters
+
+`X`		Optional. Flag to enable X axis motor
+
+`Y`		Optional. Flag to enable Y axis motor
+
+`Z`		Optional. Flag to enable Z axis motor
+
+`A`		Optional. Flag to enable extruder 0 motor
+
+`B`		Optional. Flag to enable extruder 1 motor
+
+`E`		Optional. Flag to enable both extruder motors
+
+
 ## M18 - Disable Steppers
 Typically used at the end of a print to turn off power to the stepper motors, allowing the print head to be moved manually.
+
+### Usage
+`M18 X Y Z A B E`
+
+### Parameters
+
+`X`		Optional. Flag to disable X axis motor
+
+`Y`		Optional. Flag to disable Y axis motor
+
+`Z`		Optional. Flag to disable Z axis motor
+
+`A`		Optional. Flag to disable extruder 0 motor
+
+`B`		Optional. Flag to disable extruder 1 motor
+
+`E`		Optional. Flag to disable both extruder motors
 
 
 ## M20 - List Files on SD Card
@@ -254,7 +314,7 @@ Tells printer to start writing a file to its SD card. After this command is issu
 
 
 ## M29 - Stop File Write to SD Card
-Tells printer to stop writing a file to its SD card. See `M28`
+Tells printer to stop writing a file to its SD card. Used to signal to the printer that the host computer has finished sending the file to the printer. See `M28`
 
 
 ## M104 - Set Extruder Temperature
@@ -306,7 +366,7 @@ Turns cooling fan off.
 ## M108 - Select Active Extruder
 Set which extruder responds to subsequent G1 commands.
 
-**IMPORTANT: Slicers such as Cura use `T0`, `T1` to select the active extruder. FlashForge printers do not appear to recognize the `Tx` command, so this command should be used in its place.**
+**IMPORTANT: Slicers such as Cura use `T0`, `T1` as the command to select the active extruder. FlashForge printers do not appear to recognize the `Tx` command, so this command should be used in its place.**
 
 ### Usage
 `M108 T<extruder>`
@@ -321,7 +381,7 @@ Set which extruder responds to subsequent G1 commands.
 ## M112 - Emergency Stop
 **Unbuffered, synchronous command**
 
-Stop printer and empty buffer. **SEEMS TO CAUSE BAD THINGS TO HAPPEN ON THE FINDER**
+Stop printer and empty buffer.
 
 
 ## M114 - Get Current Position
@@ -352,6 +412,30 @@ ok
 ```
 Where the X, Y, Z values indicate the maximum values for the respective axes.
  
+
+## M116 - Micro Switch Trigger Monitoring?
+On Finder v1 this momentarily moves the platform leveling sensor (microswitch) down to the sensing position.
+
+### Returns
+Example:
+Dremel only?
+```
+​(​0​:​not triggered​;​ 1​:​triggered​)
+ok
+```
+
+
+## M117 - Query Buffer Length (Dremel only?)
+On Marlin firmware this is used to send messages for display on the printer's own display panel. Sending any kind of text with this command during an SD card print on the Finder v1 causes it to disconnect.
+
+### Returns
+Example:
+Dremel only?
+```
+(​0 to 8)​
+ok
+```
+
 
 ## M118 - ? (used at print start)
 ### Example
@@ -436,6 +520,29 @@ Control the color and brightness of the enclosure lights using RGB values.
 `M146 r0 g0 b255` &emsp;Turn lights blue
 
 
+
+## M148 - Play A Piece Of Music (Dremel only?)
+
+### Usage
+`M148 S<music>`
+
+### Parameters
+`S<music>`      Where music is a value between 1 and 8
+
+### Example
+`M148 S1`
+
+
+## M150 - Set Fan Speed? Dremel only?
+### Example
+`M150 R100`
+
+
+## M152 - Set Turbo Fan Speed? Dremel only?
+### Example
+`M152 R100`
+
+
 ## M400 - Wait for Movement to Finish
 The printer will block (ie not reply to this command) until any current movement has completed, this will cause OctoPrint to stop sending commands until the printer responds. 
 
@@ -465,12 +572,6 @@ Which printers support this command and whether it is only supported in a file u
 |PowerSpec Ultra 3d	|Yes			|Yes					|
 
 
-## M651 - ? (used by Finder, Dreamer, Dreamer nx, Inventor, Inventor II, Guider, Guider II, Creator Max at print start)
-
-
-## M652 - ? (used by Creator 3, Guider IIs, Adventurer 3, Adventurer Lite at print start)
-
-
 ## M601 - Hello Command
 Initiate conversation with printer.
 
@@ -482,6 +583,79 @@ Initiate conversation with printer.
 
 ### Example
 `M601 S0` Connect and use USB
+
+
+## M602 - Disconnect Command
+End control and connection with printer.
+
+### Usage
+`M601`
+
+
+## M610 - Set Machine Name
+Change the name of the printer that appears in response to the `M115` command and also the hostname on the network (?)
+
+### Usage
+`M610 "New_Printer_Name"`
+
+
+## M611 - Set Machine Extruder
+Not sure what this does
+
+
+## M612 - Set Machine Extruder Distance
+Not sure what this does
+
+### Usage
+`M612  X<xpos> Y<ypos>`
+
+### Parameters
+One or more of the parameters should be present:
+
+`X<xpos>`	New value for X position.
+
+`Y<ypos>`	New value for Y position.
+
+
+## M650 - Get Machine Extruder Distance
+Gets current machine extruder distance. Not sure what this is?
+
+### Returns
+```
+X: 25 Y: 15
+ok
+```
+
+
+## M651 - ? (used by Finder, Dreamer, Dreamer nx, Inventor, Inventor II, Guider, Guider II, Creator Max at print start)
+
+
+## M652 - ? (used by Creator 3, Guider IIs, Adventurer 3, Adventurer Lite at print start)
+
+
+## M900 - Set LED Brightness? (Dremel only?)
+
+### Usage
+`M900 T<value>`
+
+### Parameters
+`T<value>`      Where value is a value between 0 and 5
+
+### Example
+`M900 T1`
+
+
+## M901 - Get Version Number? (Dremel only?)
+
+### Usage
+`M901`
+
+### Returns
+Example:
+```
+v1.1 20150709
+ok
+```
 
 
 ## M907 - Set Motor Current
