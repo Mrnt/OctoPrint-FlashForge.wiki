@@ -7,7 +7,7 @@ An OctoPrint plugin to allow communication with some FlashForge, Dremel and Powe
 
 
 # G-Code Command Reference
-There is an evolving list of commands that seem to be supported by the FlashForge, Dremel and PowerSpec printers here: [FlashForge G Code Commands](https://github.com/Mrnt/OctoPrint-FlashForge/wiki/G-Code-Dictionary)
+There is an evolving list of commands that seem to be supported by the FlashForge, Dremel and PowerSpec printers here: [FlashForge G Code Commands](https://github.com/Mrnt/OctoPrint-FlashForge/wiki/G-Code-Reference)
 
 ## Other G-Code Command Reference Sources (not FlashForge specific - for reference only)
 RepRap (includes descriptions for other firmware) - [https://reprap.org/wiki/G-code](https://reprap.org/wiki/G-code)
