@@ -641,7 +641,20 @@ ok
 ```
 
 
-## M651 - ? (used by Finder, Dreamer, Dreamer nx, Inventor, Inventor II, Guider, Guider II, Creator Max at print start)
+## M651 - Get Coordinates of the Home Position
+Always returns the coordinates of the "home" position
+The returned values should be the same as sending the printer to its home position and then requesting the current positions:
+```
+G28  ; home all axes
+M114 ; get current positions
+```
+
+### Returns
+Example
+```
+X:159.996 Y:74.9949 Z:0
+ok
+```
 
 
 ## M652 - ? (used by Creator 3, Guider IIs, Adventurer 3, Adventurer Lite at print start)
