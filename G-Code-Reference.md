@@ -378,6 +378,20 @@ Set which extruder responds to subsequent G1 commands.
 `M108 T0`
 
 
+## M109 - IDEX Printers: Select Duplicate or Mirror Mode
+Some printers such as the FlashForge Creator Pro 2 and Creator 3 support IDEX, ie have two extruders that are able to move independently on the X axis. The two heads can operate independently to simultaneously print two copies of a single model on the left and right halves of the build plate. You would ensure that the first print fits on the right half of build plate and the second print automatically on the left of the platform as a duplicate or a mirror image.
+
+### Usage
+`M109 T<mode>`
+
+### Parameters
+`T<mode>`	1 - left print will be a mirror image of the original print (which will be printed on the right).
+		2 - left print will be a duplicate of the original print.
+
+### Example
+`M109 T1`
+
+
 ## M112 - Emergency Stop
 **Unbuffered, synchronous command**
 
