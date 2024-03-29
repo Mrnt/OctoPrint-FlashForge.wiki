@@ -603,7 +603,7 @@ Initiate conversation with printer.
 End control and connection with printer.
 
 ### Usage
-`M601`
+`M602`
 
 
 ## M610 - Set Machine Name
